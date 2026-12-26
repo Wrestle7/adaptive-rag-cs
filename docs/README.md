@@ -31,6 +31,8 @@
 | 注入 / 越权 / 密钥 | [09](09-security.md) | `app/guardrails/`、`app/tools/permissions.py` |
 | 简历数字 | [10](10-evaluation.md) | `eval/runner.py` |
 | 完整测评报告 | [14](14-evaluation-report.md) | `eval/MEASURED.md`、`eval/dataset/` |
+| Qwen 全量实测与退货流程 | [20](20-qwen-evaluation.md) | `eval/runner.py`、`app/providers/deepseek.py` |
+| 交互式架构流程图（本地打开） | [architecture-interactive.html](architecture-interactive.html) | 端到端链路可视化（建议下载或在本地浏览器打开） |
 | Docker | [11](11-deployment.md) | `docker-compose.yml` |
 | 写掘金/面试长文 | [13](13-interview-engineering-rag.md) | 对照仓库的「玩具 vs 工程化」 |
 | 项目面试书 | [目录](interview/README.md) | 三章连续讲述请求、证据与行动 |
@@ -55,6 +57,7 @@
 14. [测评报告](14-evaluation-report.md)（数据集、消融、口径陷阱）
 15. [解析、切块、向量化与检索](15-ingest-and-retrieval.md)
 16. [zero2Agent 面试维度索引](16-interview-bagu-map.md)
+17. [Qwen 全量实测与退货流程](20-qwen-evaluation.md)（OpenAI 兼容接口接入、全量评测与五轮退货核对）
 
 项目面试书：[Chapter 1 · 执行图](interview/chapter1.md) → [Chapter 2 · 检索证据](interview/chapter2.md) → [Chapter 3 · 工具与可靠性](interview/chapter3.md)。逐题追问资料从 [面试书目录](interview/README.md) 进入。
 

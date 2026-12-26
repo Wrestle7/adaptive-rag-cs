@@ -4,6 +4,12 @@ import os
 
 os.environ["APP_ENV"] = "testing"
 os.environ["DEEPSEEK_API_KEY"] = ""
+os.environ["DEEPSEEK_BASE_URL"] = "https://api.deepseek.com"
+os.environ["DEEPSEEK_MODEL"] = "deepseek-chat"
+os.environ["LLM_API_KEY"] = ""
+os.environ["LLM_BASE_URL"] = ""
+os.environ["LLM_MODEL"] = ""
+os.environ.pop("LLM_ENABLE_THINKING", None)
 os.environ["CROSS_ENCODER_FORCE"] = "false"
 os.environ["LOCAL_EMBEDDING_FORCE"] = "false"
 os.environ["UNSTRUCTURED_FORCE"] = "false"

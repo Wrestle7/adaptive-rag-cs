@@ -19,8 +19,18 @@
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    deepseek_api_key: SecretStr = SecretStr("")
-    deepseek_model: str = "deepseek-chat"  # API 上的 DeepSeek-V3
+    deepseek_api_key: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("deepseek_api_key", "llm_api_key"),
+    )
+    deepseek_base_url: str = Field(
+        default="https://api.deepseek.com",
+        validation_alias=AliasChoices("deepseek_base_url", "llm_base_url"),
+    )
+    deepseek_model: str = Field(
+        default="deepseek-chat",
+        validation_alias=AliasChoices("deepseek_model", "llm_model"),
+    )
 
     @property
     def llm_configured(self) -> bool:
@@ -54,8 +64,12 @@ class Settings(BaseSettings):
 | `DEEPSEEK_API_KEY` | 空 | 空则 Fake LLM |
 | `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | OpenAI 兼容 |
 | `DEEPSEEK_MODEL` | `deepseek-chat` | |
+| `LLM_API_KEY` | 空 | `DEEPSEEK_API_KEY` 的通用别名，用于接入其他 OpenAI 兼容模型 |
+| `LLM_BASE_URL` | 空 | `DEEPSEEK_BASE_URL` 的通用别名，用于自定义或自部署兼容接口 |
+| `LLM_MODEL` | 空 | `DEEPSEEK_MODEL` 的通用别名 |
 | `LLM_TIMEOUT_SECONDS` | `30` | 读超时 |
 | `LLM_MAX_RETRIES` | `3` | 仅可重试错误 |
+| `LLM_ENABLE_THINKING` | 未设置 | 设置后通过 `chat_template_kwargs.enable_thinking` 传给模型；Qwen 等思考模型自部署接口可设为 `false` |
 | `EMBEDDING_API_KEY` / `BASE_URL` | 空 | 两者都有才走远程 OpenAI 兼容接口 |
 | `EMBEDDING_MODEL` | `bge-small-zh-v1.5` | 仅远程网关使用 |
 | `EMBEDDING_DIM` | `512` | 须与向量库一致；本地 `bge-small-zh-v1.5` 是 512 |

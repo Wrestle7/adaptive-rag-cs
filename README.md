@@ -6,7 +6,7 @@
 <p align="center">FastAPI × LangGraph × 混合检索 · API、流式对话与 ChatGPT 风格 Web 工作台</p>
 
 <p align="center">
-  <a href="https://github.com/JEen-wang/Adaptive-rag/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JEen-wang/Adaptive-rag/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Wrestle7/adaptive-rag-cs/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Wrestle7/adaptive-rag-cs/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22c55e"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
@@ -153,8 +153,8 @@ docker compose down
 ### 1. 安装并启动 API
 
 ```bash
-git clone https://github.com/JEen-wang/Adaptive-rag.git
-cd Adaptive-rag
+git clone https://github.com/Wrestle7/adaptive-rag-cs.git
+cd adaptive-rag-cs
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -366,7 +366,7 @@ docs/             技术手册与教学文档
 
 ## ⭐ Star 统计
 
-[![Star History Chart](https://api.star-history.com/svg?repos=JEen-wang/Adaptive-rag&type=Date)](https://www.star-history.com/?repos=JEen-wang%2FAdaptive-rag&type=date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Wrestle7/adaptive-rag-cs&type=Date)](https://www.star-history.com/?repos=Wrestle7%2Fadaptive-rag-cs&type=date)
 
 ## 🤝 参与贡献
 

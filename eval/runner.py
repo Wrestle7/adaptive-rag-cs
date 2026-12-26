@@ -129,7 +129,7 @@ async def eval_intent_llm(*, version: str, overlay: bool) -> dict:
         if gold != pred
     ]
     return {
-        "backend": "deepseek",
+        "backend": settings.deepseek_model,
         "prompt_version": version,
         "overlay": overlay,
         "n": len(pairs),
@@ -372,7 +372,7 @@ async def eval_generation() -> dict:
     drop = ((naive_h - checked_h) / naive_h) if naive_h else 0.0
     return {
         "n": n,
-        "judge": "deepseek-faithfulness_v1",
+        "judge": f"{settings.deepseek_model}:faithfulness_v1",
         "naive_no_context": {
             "faithfulness": round(naive_supported / n, 4),
             "hallucination_rate": round(naive_h, 4),
